@@ -50,4 +50,3 @@ Tên lab: LAB4 – Diffie–Hellman và TCP Socket (Alice – Bob – DESCS – 
 | `Bob's Key Generate` báo lỗi thiếu `A.pub` | Chạy Bob tạo khóa trước khi Alice sinh tham số công khai `p, g` | Thực hiện đúng thứ tự: Alice bấm `Alice's Key Generate` trước rồi mới chạy bên Bob |
 | `Decrypt` trên `frm_DESCS` báo giải mã thất bại | Thay đổi 1 ký tự khóa DES làm sai khóa giải mã PKCS5Padding | Nạp lại đúng khóa từ `A.txt` hoặc `B.txt` |
 | Client bấm `Connect` báo `Connection refused` | `frm_socket_Server` đang ở trạng thái `Stop` chưa mở cổng `12345` | Bấm `Start` trên `frm_socket_Server` trước khi kết nối từ Client |
-
