@@ -47,4 +47,3 @@ Tên lab: LAB5 – Hàm băm, Chứng chỉ số và BCrypt (MD5 – SHA-1/256/5
 | `mvn clean package` báo lỗi DNS `repo.maven.apache.org` | Máy offline và trong `.m2` có sẵn `mssql-jdbc` `12.6.4.jre11`, BouncyCastle `1.76`, `jbcrypt` `0.4` | Cập nhật phiên bản dependency trong `pom.xml` khớp cache `.m2` và build bằng `mvn -o clean package` |
 | `maven-clean-plugin` không xóa được `target\lib\*.jar` khi chạy demo | JVM đang chạy nạp trực tiếp JAR từ `target\lib` | Tách thư mục thư viện chạy riêng ở ngoài `target` để `mvn clean package` không bị khóa file |
 | Để trống `CN` khi tạo chứng chỉ hoặc mật khẩu `< 8` ký tự | Kiểm tra đầu vào của `SSLUtil.generate` và `BCryptUtil.hash` chặn dữ liệu không hợp lệ | Nhập `CN` hợp lệ (ví dụ `lab5.local`) và mật khẩu từ 8 ký tự trở lên |
-
