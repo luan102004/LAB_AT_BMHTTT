@@ -42,12 +42,3 @@
 | `Metasploitable2` chưa có IPv4 khi mới boot xong | Card Host-Only trong VirtualBox tắt DHCP nên `eth0` chưa tự nhận IP | Đặt IP tĩnh `sudo ifconfig eth0 192.168.56.10 netmask 255.255.255.0 up` sau khi đăng nhập console |
 | Attacker bên ngoài không tự bắt được gói unicast trên virtual switch | Switch cô lập lưu lượng unicast theo bảng MAC | Bắt gói trực tiếp bằng Wireshark 4.6.8 trên giao diện `Ethernet 2` tại máy Client kết nối tới Server |
 
-## Lưu ý để kiểm tra hoặc chạy lại bài làm
-
-- Thư mục nộp bài tại `E:\BaoMat\LAB1\` gồm:
-  - Báo cáo Word: [Lab1_CNPM1_1150080064_LuuGiaLuan.docx](Lab1_CNPM1_1150080064_LuuGiaLuan.docx) (đã giữ nguyên 100% nội dung/layout gốc, chèn ảnh chụp thực tế và trả lời đủ 11 câu hỏi mục C; cần điền link YouTube ở trang đầu sau khi upload video).
-  - Video thực hành thời gian thực (~16 phút 30 giây): [LAB1_QuaTrinhThucHanh.webm](LAB1_QuaTrinhThucHanh.webm).
-  - Các file bắt gói Wireshark gốc: thư mục [captures/](captures/).
-  - Ảnh chụp bằng chứng thực nghiệm: thư mục [screenshots/](screenshots/).
-  - Cặp khóa SSH demo Câu 3: thư mục [keys/](keys/).
-- Khi chạy lại trên máy có VirtualBox + `Metasploitable2`, bảo đảm máy ảo đang ở mạng Host-Only `192.168.56.x`, khởi động VM, gán `192.168.56.10` cho `eth0`, rồi mở lại các file `.pcapng` trong Wireshark với bộ lọc `tcp.port == 23` hoặc `tcp.port == 22` để đối chiếu.
