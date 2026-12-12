@@ -55,7 +55,7 @@ Internet ── WAN (Bridged, DHCP) ── [pfSense] ── LAN 10.0.0.0/8 (Host
 
 ## Lỗi gặp phải và cách khắc phục
 
-- **File zip đã tải chỉ chứa README/hướng dẫn, không có ISO cài đặt** → tự tải pfSense CE 2.7.2 theo link chính thức của Netgate, kiểm tra SHA-256 trước khi dùng.
+
 - **IP máy thật trùng dải DMZ (172.16.0.2) do Cloudflare WARP đang bật** → tắt WARP trong suốt quá trình làm lab để tránh định tuyến sai khi kiểm thử từ máy thật.
 - **`pfSense installer` báo lỗi `vm_fault: pager read error` sau khi cài** → do tháo ISO trước khi Reboot thay vì sau; khắc phục bằng cách kiểm tra lại Boot Order (Hard Disk trước Optical) và đảm bảo ổ quang trống trước khi khởi động lại.
 - **Chuyển máy ảo Windows Server từ VMware sang VirtualBox (`VBoxManage clonemedium`) bị màn hình đen, `screenshotpng` báo lỗi `Unsupported resolution 0x0`** → đọc `VBox.log`, phát hiện firmware EFI kẹt ở giai đoạn `PciHostBridgeDxe` / `DXE_AP`; thử đổi chipset (`piix3` → `ich9`), đổi controller ổ đĩa (NVMe → SATA) không cải thiện; cuối cùng giảm từ 2 vCPU xuống 1 vCPU thì máy boot được (nghi do xung đột với kiến trúc CPU lai P-core/E-core của máy chủ).
